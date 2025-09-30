@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>क्या वो तुमसे सच्‍चा प्यार करता है? — Test</title>
+<style>
+  :root{--green:#1e6b43;--muted:#666;--card:#fff;--bg:#f9fff9}
+  body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);margin:0;padding:16px;color:#222}
+  .wrap{max-width:820px;margin:0 auto}
+  header{display:flex;gap:12px;align-items:center}
+  h1{margin:6px 0;color:var(--green)}
+  p.lead{margin:6px 0 14px;color:var(--muted)}
+  .card{background:var(--card);padding:14px;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,0.06);margin-bottom:14px}
+  label{display:block;margin:8px 0;font-weight:700}
+  .q{margin-bottom:12px}
+  .opt{display:flex;gap:8px;flex-wrap:wrap}
+  .opt label{flex:1;min-width:120px;background:#f1f7f1;padding:8px;border-radius:8px;cursor:pointer;border:1px solid #e6efe6}
+  input[type="radio"]{margin-right:8px}
+  button{background:var(--green);color:#fff;border:none;padding:12px 14px;border-radius:8px;font-size:16px;cursor:pointer;width:100%}
+  .result{display:none;padding:12px;border-radius:8px;margin-top:12px;background:#fff}
+  .score{font-weight:800;color:#0b6b3a;font-size:18px}
+  .tag{display:inline-block;background:#e9f7ee;color:var(--green);padding:6px 10px;border-radius:999px;margin:6px 6px 6px 0;font-weight:700}
+  .advice{margin-top:10px;white-space:pre-wrap}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .actions a, .actions button{flex:1;text-align:center;text-decoration:none;padding:10px;border-radius:8px;border:none}
+  .wh{background:#25D366;color:#fff}
+  .copy{background:#007bff;color:#fff}
+  .print{background:#555;color:#fff}
+  footer{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+  @media(max-width:600px){.opt label{min-width:100%}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#1e6b43"/><path d="M7 12h10M7 8h10M7 16h6" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <div>
+          <h1>क्या वो तुमसे <u>सच्चा</u> प्यार करता है?</h1>
+          <p class="lead">25 सवाल — सच्चाई के संकेत और सावधानियाँ। ईमानदारी से जवाब दें।</p>
+        </div>
+      </header>
+
+      <form id="quizForm">
+        <!-- 25 Questions: each with 3 options; some questions reverse-scored -->
+        <!-- Format: data-weight attribute gives weight for the option; we'll compute -->
+
+        <!-- Q1 -->
+        <div class="q card">
+          <label>1. क्या वह/वह तुम्हारी बात ध्यान से सुनता/ती है?</label>
+          <div class="opt">
+            <label><input type="radio" name="q1" value="2" required> हमेशा ध्यान देता/देती है</label>
+            <label><input type="radio" name="q1" value="1"> कभी-कभी ध्यान देता/देती है</label>
+            <label><input type="radio" name="q1" value="0"> नहीं/कम ही देता/देती है</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>2. क्या वह तुम्हारे लिए समय निकालता/ती है जब तुम परेशान होती/हो?</label>
+          <div class="opt">
+            <label><input type="radio" name="q2" value="2"> हाँ, जल्दी आता/आती है</label>
+            <label><input type="radio" name="q2" value="1"> धीरे-धीरे आता/आती है</label>
+            <label><input type="radio" name="q2" value="0"> अक्सर नहीं आता/आती</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>3. क्या वह तुम्हें परिवार/दोस्तों से मिलवाता/ती है और गर्व महसूस कराता/ती है?</label>
+          <div class="opt">
+            <label><input type="radio" name="q3" value="2"> हाँ, अक्सर</label>
+            <label><input type="radio" name="q3" value="1"> कभी-कभी</label>
+            <label><input type="radio" name="q3" value="0"> नहीं/छुपाता/छुपाती है</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>4. क्या वह तुम्हारी भावनाओं को छोटा/कम आंका करता/ती है (जैसे “इतना मत रो”)?</label>
+          <div class="opt">
+            <!-- reverse scored: 'नहीं' is good -->
+            <label><input type="radio" name="q4" value="2"> नहीं — भावनाओं को समझता/समझती है</label>
+            <label><input type="radio" name="q4" value="1"> कभी-कभी</label>
+            <label><input type="radio" name="q4" value="0"> हाँ — अक्सर कम आँकता/आँकती है</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>5. क्या वह अपने वायदों को निभाता/ती है (छोटे वादे भी)?</label>
+          <div class="opt">
+            <label><input type="radio" name="q5" value="2"> हाँ, हमेशा निभाता/निभाती है</label>
+            <label><input type="radio" name="q5" value="1"> कभी-कभी भूल जाता/जाती है</label>
+            <label><input type="radio" name="q5" value="0"> अक्सर वायदे नहीं निभाते</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>6. क्या वह तुम्हारी मदद करता/ती है जब तुम्हें practical चीजों में मदद चाहिए (जैसे काम, पैसे, टाइम)?</label>
+          <div class="opt">
+            <label><input type="radio" name="q6" value="2"> हाँ, हमेशा</label>
+            <label><input type="radio" name="q6" value="1"> कभी-कभी</label>
+            <label><input type="radio" name="q6" value="0"> नहीं/बहुत कम</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>7. क्या वह तुम्हारी सीमाओं (boundaries) का आदर करता/ती है?</label>
+          <div class="opt">
+            <label><input type="radio" name="q7" value="2"> हां, हमेशा आदर करता/करती है</label>
+            <label><input type="radio" name="q7" value="1"> कभी-कभार भूल जाता/जाती है</label>
+            <label><input type="radio" name="q7" value="0"> नहीं — अक्सर सीमा तोड़ता/ती है</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>8. क्या आपकी बातों/इच्छाओं को वह गंभीरता से लेता/ती है (आपकी पसंद-नापसंद)?</label>
+          <div class="opt">
+            <label><input type="radio" name="q8" value="2"> हाँ, ध्यान रखता/रखती है</label>
+            <label><input type="radio" name="q8" value="1"> कभी-कभी</label>
+            <label><input type="radio" name="q8" value="0"> नहीं — आमतौर पर अपनी मनमर्जी करता/करती है</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>9. क्या वह तुम्हें छोटा-छोटा surprise देता/ती है या शौक की चीजें याद रखता/ती है?</label>
+          <div class="opt">
+            <label><input type="radio" name="q9" value="2"> हाँ, अक्सर छोटे gestures करता/करती है</label>
+            <label><input type="radio" name="q9" value="1"> कभी-कभी</label>
+            <label><input type="radio" name="q9" value="0"> बहुत कम / कभी नहीं</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>10. क्या वह तुम्हारी बातों की रक्षा करता/ती है (अगर कोई तुम्हारे बारे में गलत बोले)?</label>
+          <div class="opt">
+            <label><input type="radio" name="q10" value="2"> हाँ, सामने आता/आती है</label>
+            <label><input type="radio" name="q10" value="1"> कुछ हद तक</label>
+            <label><input type="radio" name="q10" value="0"> नहीं / चुप रहता/रहती है</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>11. क्या उसे आपकी परेशानियों पर हँसने की आदत है या वह empathic रहता/रहती है?</label>
+          <div class="opt">
+            <label><input type="radio" name="q11" value="2"> empathic — समझता/समझती है</label>
+            <label><input type="radio" name="q11" value="1"> कभी-कभी समझता/समझती है</label>
+            <label><input type="radio" name="q11" value="0"> परेशानियों पर हँसता/हँसती है</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>12. क्या उसे तुम्हारे भविष्य के प्लानों में genuinely interest है (भविष्य की बातें, शादी, करियर)?</label>
+          <div class="opt">
+            <label><input type="radio" name="q12" value="2"> हाँ, actively पूछता/पूछती है</label>
+            <label><input type="radio" name="q12" value="1"> कभी-कभी पूछता/पूछती है</label>
+            <label><input type="radio" name="q12" value="0"> नहीं — बस अभी का ही सोचता/सोचती है</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>13. क्या वह अपनी गलतियाँ स्वीकार करता/ती है और माफी मांगता/मांगती है?</label>
+          <div class="opt">
+            <label><input type="radio" name="q13" value="2"> हाँ, जवाबदेह रहता/रहती है</label>
+            <label><input type="radio" name="q13" value="1"> कुछ हद तक</label>
+            <label><input type="radio" name="q13" value="0"> नहीं — बहाना बनाता/बनाती है</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>14. क्या वह तुम्हें अपने phone/पर्सनल space में बेइज्जत करता/ती है (जाँच करता/करती है)?</label>
+          <div class="opt">
+            <!-- reverse scored -->
+            <label><input type="radio" name="q14" value="2"> नहीं — निजी space का सम्मान करता/करती है</label>
+            <label><input type="radio" name="q14" value="1"> कभी-कभी</label>
+            <label><input type="radio" name="q14" value="0"> हाँ — अक्सर जाँच/नियंत्रण करता/करती है</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>15. अगर तुम बुरी स्थिति में हो (बिमारी/नुकसान), क्या वह practical मदद करेगा/करेगी?</label>
+          <div class="opt">
+            <label><input type="radio" name="q15" value="2"> हाँ — फौरन मदद करेगा/करेगी</label>
+            <label><input type="radio" name="q15" value="1"> शायद पर देर करेगा/करेगी</label>
+            <label><input type="radio" name="q15" value="0"> नहीं — मदद कम मिलेगी</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>16. क्या दोनों में बराबरी की कोशिश दिखती है (attention, effort, planning)?</label>
+          <div class="opt">
+            <label><input type="radio" name="q16" value="2"> हाँ — बराबरी दिखती है</label>
+            <label><input type="radio" name="q16" value="1"> कभी-कभी असंतुलन</label>
+            <label><input type="radio" name="q16" value="0"> नहीं — ज्यादातर effort एक तरफा</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>17. क्या वह अपनी ज़िन्दगी के छोटे-बड़े फैसलों में तुम्हें शामिल करता/करती है?</label>
+          <div class="opt">
+            <label><input type="radio" name="q17" value="2"> हाँ — नियतन में शामिल करता/करती है</label>
+            <label><input type="radio" name="q17" value="1"> कुछ चीजों में ही शामिल करता/करती है</label>
+            <label><input type="radio" name="q17" value="0"> नहीं — छोटे फैसले भी अकेले लेता/लेती है</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>18. क्या वह तुम्हारे साथ ईमानदार है (छोटी मोटी बातें/खर्च आदि में)?</label>
+          <div class="opt">
+            <label><input type="radio" name="q18" value="2"> हाँ, ईमानदार रहता/रहती है</label>
+            <label><input type="radio" name="q18" value="1"> कुछ बातें छुपाता/छुपाती है</label>
+            <label><input type="radio" name="q18" value="0"> अक्सर झूठ/कमी रहती है</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>19. क्या वह तुम्हें अपनी भविष्य की योजनाओं में priority देता/ती है?</label>
+          <div class="opt">
+            <label><input type="radio" name="q19" value="2"> हाँ — स्पष्ट जगह देता/देती है</label>
+            <label><input type="radio" name="q19" value="1"> कभी-कभी</label>
+            <label><input type="radio" name="q19" value="0"> नहीं — हमेशा बाद में रखता/रखती है</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>20. क्या वह अपनी feelings verbally express करता/करती है (प्यार जताता/जताती है)?</label>
+          <div class="opt">
+            <label><input type="radio" name="q20" value="2"> हाँ — स्पष्ट रूप से बताता/बताती है</label>
+            <label><input type="radio" name="q20" value="1"> कभी-कभी संकेत देता/देती है</label>
+            <label><input type="radio" name="q20" value="0"> बहुत कम या बिलकुल नहीं</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>21. क्या वह तुम्हारे सपनों/इच्छाओं को सपोर्ट करता/ती है (career, hobbies)?</label>
+          <div class="opt">
+            <label><input type="radio" name="q21" value="2"> हाँ — सक्रिय रूप से सपोर्ट करता/करती है</label>
+            <label><input type="radio" name="q21" value="1"> थोड़ी मदद करता/करती है</label>
+            <label><input type="radio" name="q21" value="0"> नहीं — uninterested रहता/रहती है</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>22. क्या उसे तुम्हारी privacy और dignity का ध्यान रहता है, खासकर सार्वजनिक जगह पर?</label>
+          <div class="opt">
+            <label><input type="radio" name="q22" value="2"> हाँ — सम्मान दिखाता/दिखाती है</label>
+            <label><input type="radio" name="q22" value="1"> कभी-कभी</label>
+            <label><input type="radio" name="q22" value="0"> नहीं — सार्वजनिक तौर पर बेइज्जती होता/होती है</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>23. क्या वह तुम्हारी खामियों के बावजूद तुमसे जुड़ा रहता/रहती है (unconditional moments)?</label>
+          <div class="opt">
+            <label><input type="radio" name="q23" value="2"> हाँ — स्वीकार करता/करती है</label>
+            <label><input type="radio" name="q23" value="1"> कुछ हद तक</label>
+            <label><input type="radio" name="q23" value="0"> नहीं — तुरंत दूर हो जाता/जाती है</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>24. क्या वह तुम्हारे साथ छोटी-छोटी responsibilities (बाज़ार, appointments) साझा करता/करती है?</label>
+          <div class="opt">
+            <label><input type="radio" name="q24" value="2"> हाँ — नियमित तौर पर साझेदारी दिखती है</label>
+            <label><input type="radio" name="q24" value="1"> कभी-कभी</label>
+            <label><input type="radio" name="q24" value="0"> नहीं — सब कुछ तुम्हें ही करना पड़ता है</label>
+          </div>
+        </div>
+
+        <div class="q card">
+          <label>25. क्या आप दोनों भविष्य के लिए एक-जैसी planning/perception share करते हो (छोटे-बड़े लक्ष्यों पर बात)?</label>
+          <div class="opt">
+            <label><input type="radio" name="q25" value="2"> हाँ — मिलकर बातें और planning करते हैं</label>
+            <label><input type="radio" name="q25" value="1"> कुछ विषयों पर ही मेल है</label>
+            <label><input type="radio" name="q25" value="0"> नहीं — भविष्य की सोच अलग है</label>
+          </div>
+        </div>
+
+        <div style="margin-top:8px">
+          <button type="button" id="submitBtn">Submit और रिपोर्ट पाएं</button>
+        </div>
+      </form>
+
+      <div id="resultBox" class="result card">
+        <div id="scoreLine" class="score"></div>
+        <div id="categoryTag" style="margin-top:6px"></div>
+        <div class="advice" id="adviceText"></div>
+
+        <div class="actions">
+          <a class="wh" id="waShare" target="_blank">WhatsApp पर शेयर / मदद लें</a>
+          <button class="copy" id="copyBtn">नतीजा Copy करें</button>
+          <button class="print" id="printBtn">Save / Print (PDF)</button>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>Tool for guidance only — strong signs दिखने पर शांत होकर बात करें।</footer>
+  </div>
+
+<script>
+  const submitBtn = document.getElementById('submitBtn');
+  const resultBox = document.getElementById('resultBox');
+  const scoreLine = document.getElementById('scoreLine');
+  const categoryTag = document.getElementById('categoryTag');
+  const adviceText = document.getElementById('adviceText');
+  const waShare = document.getElementById('waShare');
+  const copyBtn = document.getElementById('copyBtn');
+  const printBtn = document.getElementById('printBtn');
+
+  // change this number to your WhatsApp for direct help
+  const waNumber = '919696244869';
+
+  submitBtn.addEventListener('click', ()=>{
+    const form = document.getElementById('quizForm');
+    const data = new FormData(form);
+    const answers = [];
+    for(let i=1;i<=25;i++){
+      const v = data.get('q'+i);
+      if(v === null){
+        alert('कृपया सभी सवालों के उत्तर दें (Question '+i+')');
+        return;
+      }
+      answers.push(Number(v));
+    }
+    calculate(answers);
+  });
+
+  function calculate(arr){
+    const maxPer = 2 * arr.length; // maximum score possible
+    const sum = arr.reduce((a,b)=>a+b,0);
+    const percent = Math.round((sum / maxPer) * 100);
+
+    // category thresholds
+    let category = '';
+    if(percent >= 75) category = 'सच्चा प्यार — मजबूत संकेत';
+    else if(percent >= 45) category = 'शायद प्यार — कुछ बातों पर ध्यान दें';
+    else category = 'सावधानी: संभावित असंगति / fake-signals';
+
+    // build short reasons (pick few low-scoring questions)
+    const lowIdx = arr.map((v,i)=>({v,i})).filter(o=>o.v===0).slice(0,6).map(o=>o.i+1);
+
+    // advice creation (point-to-point)
+    let advice = '';
+    if(percent >= 75){
+      advice += '1) संकेत अच्छे हैं: व्यवहार, समय और समर्पण दिखता है।\n';
+      advice += '2) बात-चीत जारी रखें; अपेक्षाएँ साफ रखें।\n';
+      advice += '3) छोटे-छोटे कर्म (support, respect, honesty) को सराहें और खुद भी दिखाएँ।\n';
+      advice += '4) अगर भविष्य की planning पर मतभेद है तो शांति से discuss करें।\n';
+    } else if(percent >= 45){
+      advice += '1) मिला-जुला संकेत हैं: कुछ अच्छे व्यवहार हैं, कुछ जगह ध्यान चाहिए।\n';
+      advice += '2) नीचे दिए बिंदुओं पर सीधे और विनम्र तरीके से बात करें:\n   - भरोसे/ईमानदारी पर उदाहरण पूछें\n   - सीमाएँ साफ़ बताएं (boundary setting)\n';
+      advice += '3) छोटे-छोटे actions देखें (क्या promises निभाता/निभाती है?) — शब्दों से अधिक कर्म देखें।\n';
+      if(lowIdx.length) advice += '4) ध्यान दें: इन प्रश्नों पर कमी दिखी — Q'+lowIdx.join(', ') +'.\n';
+    } else {
+      advice += '1) चेतावनी के संकेत मिलते हैं — कुछ रिश्ते कृत्रिम/स्वार्थी भी हो सकते हैं।\n';
+      advice += '2) तुरंत भावनात्मक निर्णय न लें; पहले खुद-को सुरक्षित रखें:\n   - निजी जानकारी, पैसे, पासवर्ड साझा न करें\n   - व्यक्तिगत boundaries कायम रखें\n';
+      advice += '3) खुलकर सवाल पूछें: क्यों कुछ वायदे पूरे नहीं हुए? क्या वह आपकी मदद करता/करती है जब सचमुच जरूरत हो?\n';
+      if(lowIdx.length) advice += '4) खास ध्यान: प्रश्न Q'+lowIdx.join(', ') +' पर समस्या दिखी — इन्हें पहले उठाएँ।\n';
+      advice += '5) यदि लगातार बुरा व्यवहार दिखे — दूरी बनाना और भरोसेमंद किसी से सलाह लेना बेहतर है।\n';
+    }
+
+    // specific actionable checklist (point-to-point)
+    const checklist = [];
+    checklist.push('A) स्पष्ट बात: एक शांत समय चुनें और तीन मुद्दे संक्षेप में बताएं।');
+    checklist.push('B) Evidence माँगे: हर वादे/दावा के उदाहरण पूछें (dates/events)।');
+    checklist.push('C) Boundaries: क्या आपको comfort है? अगर नहीं — स्पष्ट "नहीं" कहें।');
+    checklist.push('D) Follow-up: 2 हफ्ते में देखें क्या बदलाव आता है; अगर नहीं — आगे सोचें।');
+
+    // final assembly
+    scoreLine.innerText = `आपका स्कोर: ${sum} / ${maxPer} → ${percent}%`;
+    categoryTag.innerHTML = `<div class="tag">${category}</div>`;
+    adviceText.innerText = advice + '\n\nनिम्न Actionable Checklist (जिन्हें तुरन्त अपनाएँ):\n- ' + checklist.join('\n- ');
+
+    // prepare WhatsApp share link
+    const shareText = encodeURIComponent(`मैंने "क्या वो मुझसे सच्चा प्यार करता है?" टेस्ट किया — स्कोर: ${percent}%. परिणाम: ${category}.\n\n${adviceText.innerText}\n\n(यह एक self-help tool है.)`);
+    waShare.href = `https://wa.me/${waNumber}?text=${shareText}`;
+
+    resultBox.style.display = 'block';
+    window.scrollTo({top: resultBox.offsetTop - 10, behavior:'smooth'});
+  }
+
+  copyBtn.addEventListener('click', ()=>{
+    const text = document.getElementById('scoreLine').innerText + '\n\n' + adviceText.innerText;
+    navigator.clipboard.writeText(text).then(()=> alert('Result copied to clipboard — अब आप paste कर सकते हैं।'));
+  });
+
+  printBtn.addEventListener('click', ()=> window.print());
+</script>
+</body>
+</html>
